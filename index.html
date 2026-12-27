@@ -77,7 +77,7 @@ footer{padding:23px 0;background:#030711;color:#71839f;font-size:10px}.foot{disp
 const target = new Date("2027-01-20T00:00:00+05:00").getTime();
 function tick(){let d=Math.max(0,target-Date.now());document.getElementById("days").textContent=Math.floor(d/86400000);document.getElementById("hours").textContent=String(Math.floor(d%86400000/3600000)).padStart(2,"0");document.getElementById("minutes").textContent=String(Math.floor(d%3600000/60000)).padStart(2,"0");document.getElementById("seconds").textContent=String(Math.floor(d%60000/1000)).padStart(2,"0")}
 tick();setInterval(tick,1000);
-const budgetRows=[...document.querySelectorAll("[data-budget]")];const budgetTotal=budgetRows.reduce((sum,row)=>sum+Number(row.dataset.budget||0),0);document.getElementById("budgetTotal").textContent=budgetTotal.toLocaleString("en-PK");
+const budgetRows=[...document.querySelectorAll(".budgettable tbody tr")].slice(0,-1);const budgetTotal=budgetRows.reduce((sum,row)=>{const cell=row.cells[1];const amount=Number(cell.textContent.replace(/[^0-9]/g,""));return sum+(Number.isFinite(amount)?amount:0)},0);document.getElementById("budgetTotal").textContent=budgetTotal.toLocaleString("en-PK")+"*";
 const menu=document.getElementById("menuBtn"),nav=document.getElementById("navlinks");
 menu.addEventListener("click",()=>{let open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",open);menu.textContent=open?"✕":"☰"});
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰"}));
